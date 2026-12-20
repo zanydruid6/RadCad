@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Roboto Condensed", "Arial Narrow", Arial, ui-sans-serif, sans-serif;
+  --font-mono: "Roboto Mono", "Consolas", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --surface-canvas: #0c1118;
+  --surface-panel: #121821;
+  --surface-panel-alt: #161d28;
+  --surface-input: #0e131b;
+  --border-hairline: #232d3b;
+  --text-primary: #e5eaf1;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-primary: #0ea5e9;
+  --accent-amber: #f59e0b;
+}
+
+html.light-theme {
+  color-scheme: light;
+  --surface-canvas: #f5f7fa;
+  --surface-panel: #ffffff;
+  --surface-panel-alt: #f1f5f9;
+  --surface-input: #f8fafc;
+  --border-hairline: #d6dee8;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent-primary: #0284c7;
+  --accent-amber: #d97706;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  letter-spacing: 0.015em;
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+}
+
+/* Precision CAD scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+input[type="range"] {
+  accent-color: #0ea5e9;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Allow text selection inside inputs and report tables */
+input,
+textarea,
+select,
+.selectable-text {
+  user-select: text;
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    width: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+
+  body > #root > div > header,
+  body > #root > div > main,
+  body > #root > div > footer {
+    display: none !important;
+  }
+
+  #radcad-print-overlay {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  #radcad-print-sheet {
+    max-width: 100% !important;
+    width: 100% !important;
+    border-width: 1.5px !important;
+    box-shadow: none !important;
+    padding: 12px !important;
+  }
+}
+
